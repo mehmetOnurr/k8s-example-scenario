@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-elk
+  namespace: logging
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-elk
+  template:
+    metadata:
+      labels:
+        app: fastapi-elk
+    spec:
+      containers:
+      - name: app
+        image: fastapi-elk:local
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
